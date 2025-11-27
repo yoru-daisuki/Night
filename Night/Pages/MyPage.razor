@@ -1,0 +1,36 @@
+﻿@page "/mypage"
+
+<PageTitle>MyPage</PageTitle>
+
+<MudAvatar Style="height:70px; width:70px; font-size:2rem;" Color="Color.Warning" Variant="Variant.Outlined">A</MudAvatar>
+<h1>@UserName</h1>
+
+@for (int i =0; i<10;++i) {
+    List<string> names = [
+            "Shiro-chan",
+            "Rim-san",
+            "Mofu-da",
+            "Okada?",
+    ];
+    int index = new Random().Next(0, names.Count);
+    @: <h5>@names[index]</h5>
+}
+
+@code {
+    [Parameter]
+    public string UserName {get;set;} = "Shiro-cha";
+
+    
+    protected override void OnAfterRender(bool firstRender)
+    {
+        List<string> names = [
+            "Shiro-chan",
+            "Rim-san",
+            "Mofu-da",
+            "Okada?",
+        ];
+
+        int index = new Random().Next(0, names.Count);
+        UserName = names[index];
+    }
+}

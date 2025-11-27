@@ -1,0 +1,24 @@
+<MudAvatar 
+    Style="@($"width:{Width}px; height:{Height}px; font-size:2rem;")"
+    Color=Color Variant=Variant>
+<MudImage Src=@Image></MudImage>
+</MudAvatar>
+
+@code {
+
+    [Parameter]
+    public double Width { get; set; } = 50.0;
+
+    [Parameter]
+    public double Height { get; set; } = 50.0;
+
+    [Parameter]
+    public Color Color { get; set; } = Color.Primary;
+
+    [Parameter]
+    public Variant Variant { get; set; } = Variant.Outlined;
+
+    [Parameter]
+    public string Image { get; set; } = string.Empty;
+
+}

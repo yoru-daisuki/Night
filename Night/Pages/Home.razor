@@ -1,0 +1,113 @@
+﻿@page "/"
+
+<PageTitle>Home</PageTitle>
+
+<CascadingValue Value="Posts">
+    @if (Posts == null)
+    {
+        <p>Loading...</p>
+    }
+    else
+    {
+        <MudPaper Class="mud-width-full" >
+            <MudList T="MudItem"
+                Clickable="false">
+                    @foreach (var post in Posts)
+                    {
+                        <MudListItem>
+                            <PostCard Post="post" ShowOutLine="true"/>
+                        </MudListItem>
+                        <MudDivider />
+                    }
+            </MudList>
+        </MudPaper>
+    }
+</CascadingValue>
+
+
+@code {
+    List<Post> Posts = new() {
+        new Post() {
+            postID = 0,
+            userID = "yoru.daisuki",
+            userName = "何をされている方㌨❔",
+            title = "このアプリが凄い！",
+            message = 
+                "恋人が今何をしているのかを知りたいなら「Lookus」" 
+                + Environment.NewLine + 
+                "無料なのにいろんな機能が盛りだくさん！" 
+                + Environment.NewLine + 
+                "１.お互いの距離と場所がわかる"
+                + Environment.NewLine + 
+                "２.相手の携帯・Wi-Fi・バッテリー残量がわかる"
+                + Environment.NewLine + 
+                "３.相手が何かするたびに通知でわかる"
+                + Environment.NewLine + 
+                "４.相手の通話履歴がわかる"
+                + Environment.NewLine + 
+                "５.相手の通話履歴がわかる"
+                + Environment.NewLine +
+                "しかもサブスクでさらに相手の情報がわかる"
+                + Environment.NewLine + Environment.NewLine + 
+                "どんなときも一緒にいたいカップルに超おすすめ"
+                ,
+            mediaList = [
+                new Image() {
+                    SourceLink = "resource/アイコン.jpeg",
+                    AlternateText = "LookUsのアイコン",
+                },
+                new Image() {
+                    SourceLink = "resource/マップ.jpeg",
+                    AlternateText = "マップ",
+                },
+                new Image() {
+                    SourceLink = "resource/詳細.jpeg",
+                    AlternateText = "詳細",
+                },
+                new Image() {
+                    SourceLink = "resource/通知.jpeg",
+                    AlternateText = "通知",
+                },
+                new Image() {
+                    SourceLink = "resource/レポート.jpeg",
+                    AlternateText = "レポート",
+                },
+                new Image() {
+                    SourceLink = "resource/サブスク.jpeg",
+                    AlternateText = "サブスク",
+                },
+            ],
+            tags = [],
+            isLike = true,
+            likeCount = 1_000,
+            isBan = false,
+            distrustScore = 4,
+            actionLock = Post.ActionLock.NoShare,
+            privilege = Post.Privilege.BestFriends,
+            postedTime = DateTime.Now,
+            deletedTime = new DateTime(),
+        },
+        new Post() {
+            postID = 0,
+            userID = "yoru.daisuki",
+            userName = "何をされている方㌨❔",
+            title = "#テクノロジーの秋",
+            message = "プログラミングの勉強がてらwebサイトを作ってみました。",
+            mediaList = [
+                new Image() {
+                    SourceLink = "/resource/フォロー.png",
+                    AlternateText = "フォローお願いします。",
+                }
+            ],
+            tags = [],
+            isLike = false,
+            likeCount = 0,
+            isBan = false,
+            distrustScore = 14,
+            actionLock = Post.ActionLock.None,
+            privilege = Post.Privilege.Public,
+            postedTime = DateTime.Now,
+            deletedTime = new DateTime(),
+        },
+    };
+}

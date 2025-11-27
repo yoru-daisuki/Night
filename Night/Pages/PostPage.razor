@@ -1,0 +1,30 @@
+@page "/post"
+
+<PageTitle>Post</PageTitle>
+
+<h1>Post</h1>
+
+@if (post == null) {
+    <p>Loading...</p>
+}
+else {
+    <PostCard Post="@post" ShowOutLine="true"/>
+}
+
+
+@code {
+    [Parameter]
+    [SupplyParameterFromQuery]
+    public string PostID { get; set; }
+
+
+    protected override void OnAfterRender(bool firstRender)
+    {
+        if (firstRender)
+        {
+            
+        }
+    }
+
+    private Post post;   
+}

@@ -1,0 +1,30 @@
+<MudDialog>
+    <DialogContent>
+        <MudText>@Message</MudText>
+    </DialogContent>
+    <DialogActions>
+        <MudButton OnClick="Cancel">@CancelText</MudButton>
+        <MudButton Color="@Color" Variant="Variant.Filled" OnClick="Submit">@EnterText</MudButton>
+    </DialogActions>
+</MudDialog>
+
+
+@code {
+    [CascadingParameter] 
+    IDialogReference MudDialog { get; set; }
+
+    [Parameter] 
+    public string Message { get; set; }
+
+    [Parameter] 
+    public string EnterText { get; set; }
+
+    [Parameter] 
+    public string CancelText { get; set; }
+
+    [Parameter] 
+    public Color Color { get; set; }
+
+    void Submit() => MudDialog.Close(DialogResult.Ok(true));
+    void Cancel() => MudDialog.Close(DialogResult.Cancel());
+}

@@ -1,0 +1,148 @@
+@inject ISnackbar Snackbar
+
+<MudCard Class="rounded-lg" Outlined="@ShowOutLine">
+    <MudCardHeader>
+        <CardHeaderAvatar>
+            <Avator Width="50.0" Height="50.0" Image="resource/yoru.jpeg"/>
+        </CardHeaderAvatar>
+
+        <CardHeaderContent>
+            <MudText Typo="Typo.h5">@Post.userName</MudText>
+            <MudText Typo="Typo.body2">@Post.postedTime.ToString("yyy-MM-dd HH:mm:ss")</MudText>
+        </CardHeaderContent>
+
+        <CardHeaderActions>
+            @* 設定ボタン *@
+            <MudMenu Icon="@Icons.Material.Filled.MoreVert" Color="Color.Primary" AriaLabel="Open user menu"
+                AnchorOrigin="Origin.BottomLeft"
+                TransformOrigin="Origin.TopRight"
+                Dense
+                >
+                <MudMenuItem>
+                    <MudMenu ActivationEvent="MouseEvent.LeftClick">
+                        <ActivatorContent>
+                            <MudMenuItem> 
+                                <MudIcon Icon="@Icons.Material.Filled.FaceRetouchingOff" Title="Mute" />
+                                Mute
+                            </MudMenuItem>
+                        </ActivatorContent>
+                    </MudMenu>
+
+                    <MudMenu ActivationEvent="MouseEvent.LeftClick">
+                        <ActivatorContent>
+                            <MudMenuItem> 
+                                <MudIcon Icon="@Icons.Material.Filled.Block" Title="Block" />
+                                Block
+                            </MudMenuItem>
+                        </ActivatorContent>
+                    </MudMenu>
+
+                    <MudMenu ActivationEvent="MouseEvent.LeftClick" AnchorOrigin="Origin.TopRight" TransformOrigin="Origin.TopLeft" >
+                        <ActivatorContent>
+                            <MudMenuItem> 
+                                <MudIcon Icon="@Icons.Material.Filled.Delete" Title="Delete" />
+                                Delete
+                            </MudMenuItem>
+                        </ActivatorContent>
+                    </MudMenu>
+
+                    <MudMenu ActivationEvent="MouseEvent.MouseOver" AnchorOrigin="Origin.BottomCenter" TransformOrigin="Origin.TopLeft" >
+                        <ActivatorContent>
+                            <MudMenuItem> 
+                                <MudIcon Icon="@Icons.Material.Filled.Report" Title="Report" />
+                                Report
+                            </MudMenuItem>
+                        </ActivatorContent>
+
+                        <ChildContent>
+                            <MudMenuItem >
+                                <MudIcon Icon="@Icons.Material.Filled.Hardware" Title="Viorence" />
+                                Viorence 
+                            </MudMenuItem>
+                            <MudMenuItem >
+                                <MudIcon Icon="@Icons.Material.Filled.Diversity1" Title="Sexuality " />
+                                Sexuality 
+                            </MudMenuItem>
+                        </ChildContent>
+                    </MudMenu>
+                </MudMenuItem>
+
+            </MudMenu>
+        </CardHeaderActions>
+    </MudCardHeader>
+
+    <MudCardContent>
+        <MudText Typo="Typo.h5">@Post.title</MudText>
+        <MudText Typo="Typo.body1" Style="white-space: pre-line;">@Post.message</MudText>
+    </MudCardContent>
+
+    @if (Post.mediaList.Count != 0)
+    {
+        <Carousel 
+            MediaList="@Post.mediaList"
+            ShowBullets="false"
+        />
+    }
+
+    <MudCardActions>
+        <MudSpacer />
+
+        <MudToggleIconButton 
+            Toggled="@Post.isLike" 
+            Icon="@Icons.Material.Filled.Favorite" 
+            Color="@Color.Dark"
+            ToggledIcon="@Icons.Material.Filled.Favorite" 
+            ToggledColor="Color.Error" 
+            ToggledChanged="OnLikeButton" 
+        />
+        <MudText Typo="Typo.body2" Style="width:40px;">@Post.likeCount</MudText>
+        <MudIconButton Icon="@Icons.Material.Filled.Share" Color="Color.Default" />
+    </MudCardActions>
+</MudCard>
+
+
+@code {
+    [Parameter]
+    public bool ShowOutLine { get; set; } = false;
+
+    [Parameter]
+    public Post? Post { get; set; } = null;
+
+
+    private void OnLikeButton(bool toggled)
+    {
+        // Likeを更新
+        Post.isLike = toggled;
+
+        string message;
+        if (Post.isLike)
+        {
+            Post.likeCount++;
+            message = "Like";
+        }
+        else
+        {
+            Post.likeCount--;
+            message = "Removed Like";
+        }
+
+        // 送信
+    }
+
+    private void ShowPostPage()
+    {
+
+    }
+
+    private void ShowSnackbar(string message, Severity severity, Variant variant)
+    {
+        Snackbar.Configuration.SnackbarVariant = variant;
+        Snackbar.Configuration.MaxDisplayedSnackbars = 10;
+        Snackbar.Add(message, severity);
+    }
+
+    private void OptionSelected()
+    {
+
+    }
+}

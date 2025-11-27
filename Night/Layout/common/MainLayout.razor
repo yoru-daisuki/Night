@@ -1,0 +1,89 @@
+﻿@namespace Night.Layout.Common
+@inherits LayoutComponentBase
+
+
+<MudThemeProvider @ref="@_themeProvider" @bind-IsDarkMode="@_isDarkMode" Theme="MyCustomTheme" />
+<MudPopoverProvider/>
+<MudDialogProvider/>
+<MudSnackbarProvider/>
+
+<MudLayout>
+
+    @* バージョンアップ確認 *@
+    <UpdatePopup />
+
+    @* ヘッダー *@
+    <MudAppBar Elevation="1">
+        <MudIconButton Icon="@Icons.Material.Filled.Menu" Color="Color.Inherit" Edge="Edge.Start"
+            OnClick="@((e) => DrawerToggle())" />
+        <MudText Typo="Typo.h5" Class="ml-3">@pageTitle</MudText>
+        <MudSpacer />
+        <MudIconButton Icon="@Icons.Material.Filled.Settings" Color="Color.Inherit" Edge="Edge.End" />
+    </MudAppBar>
+
+    @* ナビゲーション *@
+    <MudDrawer @bind-Open="_drawerOpen" ClipMode="DrawerClipMode.Always" Elevation="2">
+        <NavMenu OnNavigated="OnNavigated"/>
+    </MudDrawer>
+
+    @* メインコンテンツ *@
+    <MudMainContent>
+        @Body
+    </MudMainContent>
+
+</MudLayout>
+
+
+@code {
+    bool _drawerOpen = true;
+    private bool _isDarkMode = true;
+    private string pageTitle = "Home";
+
+    private MudThemeProvider _themeProvider;
+
+    // OSのテーマ変更を受け取り、テーマを切り替える
+    protected override async Task OnAfterRenderAsync(bool firstRender)
+    {
+        if (firstRender)
+        {
+            _isDarkMode = await _themeProvider.GetSystemPreference();
+            await _themeProvider.WatchSystemPreference((newValue) =>
+            {
+                _isDarkMode = newValue;
+                StateHasChanged();
+                return Task.CompletedTask;
+            });
+            StateHasChanged();
+        }
+    }
+
+    // ナビゲーションメニューの表示・非表示
+    void DrawerToggle()
+    {
+        _drawerOpen = !_drawerOpen;
+    }
+
+    // ナビゲーションバーから、ページ遷移の通知
+    public void OnNavigated(string newPage)
+    {
+        pageTitle = newPage;
+    }
+
+    // アプリケーション全体のテーマ
+    MudTheme MyCustomTheme = new MudTheme()
+    {
+        PaletteLight = new PaletteLight()
+        {
+            Primary = Colors.Blue.Default,
+        },
+        PaletteDark = new PaletteDark()
+        {
+            Primary = Colors.Blue.Lighten1
+        },
+
+        LayoutProperties = new LayoutProperties()
+        {
+
+        }
+    };
+}

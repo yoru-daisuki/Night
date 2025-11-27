@@ -1,0 +1,26 @@
+<MudDialog>
+    <DialogContent>
+        <MudLink OnClick="Cancel">
+            <MudImage Src="@ImageSource" Fluid="true" ObjectPosition="ObjectPosition.Center" ObjectFit="ObjectFit.ScaleDown" Class="rounded-lg"/>
+        </MudLink>
+    </DialogContent>
+    <DialogActions>
+        <MudButton OnClick="Submit">Download</MudButton>
+        <MudButton Color="Color.Primary" OnClick="Cancel">Close</MudButton>
+    </DialogActions>
+</MudDialog>
+
+
+@code {
+    [CascadingParameter]
+    IDialogReference MudDialog { get; set; }
+
+    [Parameter]
+    public string ImageSource { get; set; } = string.Empty;
+
+    [Parameter]
+    public bool ClickClose { get; set; } = true;
+
+    void Submit() => MudDialog.Close(DialogResult.Ok(true));
+    void Cancel() => MudDialog.Close(DialogResult.Cancel());
+}

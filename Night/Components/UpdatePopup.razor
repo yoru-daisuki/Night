@@ -1,0 +1,43 @@
+@using Toolbelt.Blazor.PWA.Updater.Service
+@inject IPWAUpdaterService PWAUpdaterService
+@inject IDialogService DialogService
+@implements IDisposable
+
+<MudMessageBox @ref="mBox" Title="バージョンの確認">
+    <MessageContent>
+        新しいバージョンがあります。更新しますか？
+    </MessageContent>
+    
+    <YesButton>
+        <MudButton Variant="Variant.Filled" Color="Color.Error" StartIcon="@Icons.Material.Filled.Done">はい</MudButton>
+    </YesButton>
+
+    <NoButton>
+        <MudButton Variant="Variant.Filled" StartIcon="@Icons.Material.Filled.Close" IconColor="Color.Primary">いいえ</MudButton>
+    </NoButton>
+</MudMessageBox>
+
+@code {
+    MudMessageBox mBox { get; set; }
+
+    private async void PWAUpdaterService_NextVersionIsWaiting(object? sender, EventArgs args)
+    {
+        var result = await mBox.ShowAsync() != null;
+        StateHasChanged();
+
+        if (result) await this.PWAUpdaterService.SkipWaitingAsync();
+    }
+
+    protected override void OnAfterRender(bool firstRender)
+    {
+        if (firstRender)
+        {
+            PWAUpdaterService.NextVersionIsWaiting += PWAUpdaterService_NextVersionIsWaiting;
+        }
+    }
+
+    void IDisposable.Dispose()
+    {
+        PWAUpdaterService.NextVersionIsWaiting -= PWAUpdaterService_NextVersionIsWaiting;
+    }
+}
